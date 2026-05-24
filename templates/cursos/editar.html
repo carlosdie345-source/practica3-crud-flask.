@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edita tu curso</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; padding: 0 20px; }
+        input { width: 100%; padding: 9px; margin: 6px 0 16px; border: 1px solid #ccc;
+                border-radius: 4px; box-sizing: border-box; }
+        button { padding: 10px 20px; background: #f0ad4e; color: white;
+                 border: none; border-radius: 4px; cursor: pointer; }
+        a { color: #4a90e2; }
+    </style>
+</head>
+<body>
+    <h2>Editar curso {{ curso.nombre }}</h2>
+
+    <form action="/editar/{{ curso.id }}" method="POST">
+        <label for="">Nombre_curso</label>
+        <input type="text" name="nombre_curso" value="{{ curso.nombre_curso }}"><br>
+        <label for="">Instructor</label>
+        <input type="text" name="instructor" value="{{ curso.instructor }}"><br>
+        <label for="">Créditos</label>
+        <input type="number" name="creditos" value="{{ curso.creditos }}"><br>
+        <label for="">Cupos Máximos</label>
+        <input type="number" name="cupos_maximo" value="{{ curso.cupos_maximo }}"><br>
+
+        <button type="submit" >Actualizar</button>
+        <a href="/">Cancelar</a>
+    </form>
+</body>
+</html>
